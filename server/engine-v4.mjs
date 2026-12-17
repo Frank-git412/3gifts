@@ -1,7 +1,7 @@
 import {claudeJson,CLAUDE_FAST_MODELS} from './claude.mjs';
 import {amazonApi} from './amazon-transport.mjs';
 import {selectLibraryProducts,LIBRARY_RESOURCES} from './library-products.mjs';
-import {v2Product,freshLibraryProducts} from './engine-v2.mjs';
+import {v2Product,freshLibraryProducts,v2Eligible,v2Score} from './engine-v2.mjs';
 import {describeProfile,libraryCandidates,legacyProfile} from './engine-v3.mjs';
 // Engine v4, "ideas first": Claude plans gift ideas for this person following the gift strategy
 // manual (docs/strategia-regali.md) and writes one precise Amazon search per idea; the site runs the
@@ -66,6 +66,26 @@ export function v4SearchUrl(query,profile,tag){
 }
 const V4_SLOT_LABELS={sicura:'La scelta sicura',colpisce:'Quella che colpisce',diversa:'Un’idea diversa'};
 
+// Last resort when neither Claude nor the Amazon API answers: three approved library ideas that fit the
+// person and the budget, each with an Amazon search filtered by price. No AI call, no API call.
+export function libraryOfflineIdeas(concepts,profile,note='',tag='3gifts-21'){
+ const max=Number(profile.budget)||50,min=Math.max(0,Number(profile.minBudget)||0),species=speciesAllowed(note);
+ const ranked=concepts.filter(c=>v2Eligible(c,profile)&&c.amazonQuery&&(c.price?.min??0)<=max&&(c.price?.max??max)>=min&&species(c.title))
+  .map(c=>({c,...v2Score(c,profile)}))
+  .sort((a,b)=>b.score-a.score||a.c.id.localeCompare(b.c.id));
+ const picked=[],seen=new Set();
+ const take=(list,key)=>{for(const r of list){if(picked.length===3)return;const k=key(r.c);if(picked.includes(r.c)||seen.has(k))continue;seen.add(k);picked.push(r.c);}};
+ // Ideas that match the chosen interests come first, one per sub-interest so the cards differ;
+ // ideas outside them only fill the cards that are still empty.
+ const matching=ranked.filter(r=>r.interestMatch),others=ranked.filter(r=>!r.interestMatch);
+ take(matching,c=>c.subinterests[0]||c.interests[0]);
+ take(matching,c=>c.id);
+ take(others,c=>'area:'+c.interests[0]);
+ take(others,c=>c.id);
+ const slots=['sicura','colpisce','diversa'];
+ return picked.map((c,i)=>{const url=v4SearchUrl(c.amazonQuery,profile,tag);return {id:'idea-'+i,asin:'',title:c.title,name:c.title,store:'Amazon',type:'amazonSearch',price:null,priceStatus:'on-amazon',url,directUrl:url,imageUrl:'',tags:[],why:String(c.whyItWorks||c.pitch||'').slice(0,320),slot:slots[i],slotLabel:V4_SLOT_LABELS[slots[i]],query:c.amazonQuery,conceptId:c.id,aiExplained:false};});
+}
+
 // The person's limits as a pseudo-idea, so Amazon listings go through the same filters as the library.
 // When the note names only cats or only dogs, listings for the other animal never reach Claude.
 export function speciesAllowed(note){
@@ -115,7 +135,11 @@ export async function recommendV4(request,env,concepts,{runV1,labels={},now=Date
   rest.profile=legacyProfile(rest.profile);
   const v1=await runV1(new Request(request.url,{method:'POST',headers:{Origin:request.headers.get('Origin'),'Content-Type':'application/json'},body:JSON.stringify(rest)}));
   const data=await v1.json().catch(()=>({products:[]}));
-  return v4Json({...data,...base,engine:'v1-fallback'});
+  if(data.products?.length)return v4Json({...data,...base,engine:'v1-fallback'});
+  const products=libraryOfflineIdeas(concepts,libraryProfile,note,env.AMAZON_PARTNER_TAG||'3gifts-21');
+  if(!products.length)return v4Json({...data,...base,engine:'v1-fallback'});
+  console.log('engine v4 library offline',reason);
+  return v4Json({...base,engine:'library-offline',offline:true,products,question:null,partial:products.length<3,timing:{ms:Date.now()-started}});
  };
  const offline=async reason=>{
   console.log('engine v4 offline',reason);

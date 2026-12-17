@@ -88,3 +88,25 @@ test('when Amazon refuses the account, the ideas still arrive as budget-filtered
   assert.equal(body.products[0].type,'amazonSearch');assert.equal(body.products[0].price,null);assert.equal(body.products[0].slotLabel,'Quella che colpisce');
   assert.equal(calls.length,2,'one plan and one offline choice');assert.match(calls[1].system[0].text,/Oggi non vediamo i prodotti/);
 });
+
+test('with Claude and Amazon both down, three library ideas with budget-filtered Amazon searches', async () => {
+  globalThis.fetch=async url=>String(url).includes('/auth/o2/token')?new Response(JSON.stringify({access_token:'t',expires_in:3600}),{status:200}):new Response(JSON.stringify({errors:[{code:'AssociateNotEligible',message:'Your account does not currently meet the eligibility requirements'}]}),{status:403});
+  const {binding}=database();
+  const down={beta:{messages:{create:async()=>{throw Error('credit balance too low');}}}};
+  const runV1=async()=>new Response(JSON.stringify({products:[],code:'AmazonTemporarilyUnavailable'}),{status:503});
+  const women={...profile,recipientPreference:'women',interests:['culture'],subinterests:['books'],budget:40,minBudget:15,occasion:'christmas'};
+  const res=await recommendV4(request({profile:women,note:''}),env(binding,down),concepts,{now:Date.now(),runV1});
+  const body=await res.json();
+  assert.equal(body.engine,'library-offline');assert.equal(body.offline,true);
+  assert.equal(body.products.length,3);
+  assert.equal(new Set(body.products.map(p=>p.conceptId)).size,3,'three different ideas');
+  for(const p of body.products){
+    assert.equal(p.type,'amazonSearch');assert.equal(p.price,null);
+    assert.match(p.url,/^https:\/\/www\.amazon\.it\/s\?/);assert.match(p.url,/tag=3gifts-21/);assert.match(p.url,/p_36%3A1500-4000/);
+    const c=concepts.find(x=>x.id===p.conceptId);
+    assert.ok(c.price.min<=40&&c.price.max>=15,'idea fits the budget');
+    assert.ok(c.gender!=='men','no men-only idea for a woman');
+    assert.ok(p.why.length>0);
+  }
+  assert.ok(body.products.some(p=>concepts.find(x=>x.id===p.conceptId).interests.includes('culture')),'the chosen interest is covered');
+});
