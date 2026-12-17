@@ -1,0 +1,205 @@
+{
+ "note": "Pin v6 (dicembre 2026 – gennaio 2027): San Valentino, compleanni, Festa del papà. Portano alle pagine /idee e alle guide del sito, mai direttamente ad Amazon. Testo nostro, nessuna foto o prezzo Amazon. Pinterest programma fino a 14 giorni avanti: caricare il CSV in due volte.",
+ "link": "https://3gifts.it/",
+ "campaign": "sanvalentino2027",
+ "themes": {
+  "notte": {
+   "bg": "#15122b",
+   "ink": "#ffffff",
+   "muted": "#c9c4e6",
+   "accent": "#ffb37d",
+   "box": [
+    "#ffb37d",
+    "#8f7cf5",
+    "#ff7aa8"
+   ]
+  },
+  "pesca": {
+   "bg": "#fff1e6",
+   "ink": "#17132f",
+   "muted": "#5d5873",
+   "accent": "#e8793a",
+   "box": [
+    "#e8793a",
+    "#6952e8",
+    "#ffb37d"
+   ]
+  },
+  "lilla": {
+   "bg": "#f3effd",
+   "ink": "#17132f",
+   "muted": "#5d5873",
+   "accent": "#6952e8",
+   "box": [
+    "#6952e8",
+    "#ffb37d",
+    "#c4467a"
+   ]
+  },
+  "rosa": {
+   "bg": "#fdeef3",
+   "ink": "#17132f",
+   "muted": "#5d5873",
+   "accent": "#c4467a",
+   "box": [
+    "#c4467a",
+    "#6952e8",
+    "#ffb37d"
+   ]
+  },
+  "verde": {
+   "bg": "#eaf5ef",
+   "ink": "#17132f",
+   "muted": "#5d5873",
+   "accent": "#2f8a5f",
+   "box": [
+    "#2f8a5f",
+    "#ffb37d",
+    "#6952e8"
+   ]
+  },
+  "blu": {
+   "bg": "#eef0fb",
+   "ink": "#17132f",
+   "muted": "#5d5873",
+   "accent": "#4a5bd4",
+   "box": [
+    "#4a5bd4",
+    "#ffb37d",
+    "#c4467a"
+   ]
+  }
+ },
+ "pins": [
+  {
+   "id": "01-san-valentino-per-lei",
+   "theme": "rosa",
+   "tag": "San Valentino",
+   "headline": "Un regalo che parli di lei, non di tutte.",
+   "sub": "Idee per San Valentino scelte una per una, con il motivo per cui funzionano.",
+   "board": "Regali di San Valentino",
+   "title": "Regali di San Valentino per lei: idee che parlano di lei",
+   "description": "Niente regali uguali per tutte: idee di San Valentino per la tua compagna scelte una per una, con il motivo per cui funzionano e cosa controllare prima di comprare. Alcuni link sono affiliati: in qualità di Affiliato Amazon, 3Gifts riceve un guadagno dagli acquisti idonei.",
+   "keywords": "regali san valentino per lei, idee regalo san valentino, regalo fidanzata, san valentino 2027",
+   "publish": "2026-12-21T20:00:00",
+   "link": "https://3gifts.it/idee/regali-san-valentino-per-lei"
+  },
+  {
+   "id": "02-san-valentino-per-lui",
+   "theme": "notte",
+   "tag": "San Valentino",
+   "headline": "Per lui: una passione, non un portafoglio.",
+   "sub": "Regali utili, sorprendenti o da vivere insieme.",
+   "board": "Regali di San Valentino",
+   "title": "Regali di San Valentino per lui: idee utili e sorprendenti",
+   "description": "Idee regalo di San Valentino per il tuo compagno: regali legati alle sue passioni o da vivere insieme, scelti uno per uno. Alcuni link sono affiliati: in qualità di Affiliato Amazon, 3Gifts riceve un guadagno dagli acquisti idonei.",
+   "keywords": "regali san valentino per lui, idee regalo fidanzato, san valentino uomo, regalo per lui",
+   "publish": "2026-12-23T20:00:00",
+   "link": "https://3gifts.it/idee/regali-san-valentino-per-lui"
+  },
+  {
+   "id": "03-san-valentino-sotto-30",
+   "theme": "pesca",
+   "tag": "San Valentino · sotto 30 €",
+   "headline": "Trenta euro bastano, se il regalo è pensato.",
+   "sub": "Piccoli regali di San Valentino che dicono qualcosa di preciso.",
+   "board": "Regali di San Valentino",
+   "title": "Regali di San Valentino sotto 30 euro",
+   "description": "Piccoli regali di San Valentino sotto i 30 euro, per lui o per lei: costano poco ma sembrano pensati, non presi al volo. Alcuni link sono affiliati: in qualità di Affiliato Amazon, 3Gifts riceve un guadagno dagli acquisti idonei.",
+   "keywords": "regali san valentino economici, san valentino sotto 30 euro, regalini san valentino, idee regalo low cost",
+   "publish": "2026-12-26T20:00:00",
+   "link": "https://3gifts.it/idee/regali-san-valentino-sotto-30-euro"
+  },
+  {
+   "id": "04-compleanno-per-lei",
+   "theme": "lilla",
+   "tag": "Compleanno",
+   "headline": "Il suo compleanno, senza il solito profumo.",
+   "sub": "Idee per lei divise per gusti, con cosa controllare prima di comprare.",
+   "board": "Regali di compleanno",
+   "title": "Regali di compleanno per lei: idee per ogni gusto",
+   "description": "Idee regalo di compleanno per una compagna, un'amica, una sorella o una collega, scelte una per una in base a come passa il tempo. Alcuni link sono affiliati: in qualità di Affiliato Amazon, 3Gifts riceve un guadagno dagli acquisti idonei.",
+   "keywords": "regali compleanno per lei, idee regalo donna, regalo compleanno amica, regalo compleanno sorella",
+   "publish": "2026-12-28T20:00:00",
+   "link": "https://3gifts.it/idee/regali-compleanno-per-lei"
+  },
+  {
+   "id": "05-compleanno-per-lui",
+   "theme": "blu",
+   "tag": "Compleanno",
+   "headline": "Il suo compleanno parte da una passione.",
+   "sub": "Cucina, sport, tecnologia: idee per lui scelte una per una.",
+   "board": "Regali di compleanno",
+   "title": "Regali di compleanno per lui: idee per le sue passioni",
+   "description": "Idee regalo di compleanno per lui, divise per passioni: cucina, sport, tecnologia, viaggi. Scelte una per una, con cosa controllare prima di comprare. Alcuni link sono affiliati: in qualità di Affiliato Amazon, 3Gifts riceve un guadagno dagli acquisti idonei.",
+   "keywords": "regali compleanno per lui, idee regalo uomo, regalo compleanno fidanzato, regalo compleanno fratello",
+   "publish": "2026-12-30T20:00:00",
+   "link": "https://3gifts.it/idee/regali-compleanno-per-lui"
+  },
+  {
+   "id": "06-tre-idee-due-minuti",
+   "theme": "notte",
+   "tag": "Non sai cosa regalare?",
+   "headline": "Tre idee regalo in due minuti.",
+   "sub": "Dici per chi è, cosa gli piace e quanto vuoi spendere. Al resto pensiamo noi.",
+   "board": "Idee regalo",
+   "title": "Non sai cosa regalare? Tre idee in due minuti",
+   "description": "Rispondi a poche domande su 3gifts.it (per chi è, passioni, budget) e ricevi tre idee regalo su misura, ognuna con il motivo per cui funziona. Gratis, senza registrazione.",
+   "keywords": "idee regalo, cosa regalare, regalo perfetto, idee regalo originali",
+   "publish": "2027-01-02T20:00:00",
+   "link": "https://3gifts.it/"
+  },
+  {
+   "id": "07-compleanno-amici-sotto-30",
+   "theme": "verde",
+   "tag": "Compleanno · sotto 30 €",
+   "headline": "Al compleanno dell'amico non serve spendere tanto.",
+   "sub": "Regali che fanno ridere, che si usano o che sorprendono.",
+   "board": "Regali di compleanno",
+   "title": "Regali di compleanno per amici sotto 30 euro",
+   "description": "Idee regalo di compleanno per un amico o un'amica sotto i 30 euro: divertenti, utili o curiose, scelte una per una. Alcuni link sono affiliati: in qualità di Affiliato Amazon, 3Gifts riceve un guadagno dagli acquisti idonei.",
+   "keywords": "regalo compleanno amico, regalo compleanno amica, regali sotto 30 euro, regali economici originali",
+   "publish": "2027-01-04T20:00:00",
+   "link": "https://3gifts.it/idee/regali-compleanno-amici-sotto-30-euro"
+  },
+  {
+   "id": "08-san-valentino-anniversario",
+   "theme": "rosa",
+   "tag": "San Valentino e anniversari",
+   "headline": "Festeggiate voi due, non una data sul calendario.",
+   "sub": "Idee per l'anniversario e San Valentino: ricordi, esperienze, oggetti curati.",
+   "board": "Regali di San Valentino",
+   "title": "Regali per anniversario e San Valentino: idee per voi due",
+   "description": "Regali per l'anniversario o San Valentino che parlano della coppia: ricordi da conservare, esperienze da vivere, oggetti curati. Con consigli su cosa evitare.",
+   "keywords": "regalo anniversario, regali di coppia, san valentino idee, regalo anniversario fidanzamento",
+   "publish": "2027-01-07T20:00:00",
+   "link": "https://3gifts.it/guide/regali-anniversario"
+  },
+  {
+   "id": "09-compleanno-colleghi",
+   "theme": "lilla",
+   "tag": "Regalo di gruppo · ufficio",
+   "headline": "Il compleanno del collega, senza imbarazzi.",
+   "sub": "Regali graditi ma non troppo personali, anche da fare in gruppo.",
+   "board": "Regali per colleghi",
+   "title": "Regali di compleanno per colleghi sotto 30 euro",
+   "description": "Idee regalo di compleanno per un collega o una collega, adatte all'ufficio e al regalo di gruppo, sotto i 30 euro. Alcuni link sono affiliati: in qualità di Affiliato Amazon, 3Gifts riceve un guadagno dagli acquisti idonei.",
+   "keywords": "regalo compleanno collega, regalo collega ufficio, regalo di gruppo, regali colleghi",
+   "publish": "2027-01-10T20:00:00",
+   "link": "https://3gifts.it/idee/regali-compleanno-colleghi"
+  },
+  {
+   "id": "10-festa-del-papa",
+   "theme": "pesca",
+   "tag": "Festa del papà · 19 marzo",
+   "headline": "Il 19 marzo, digli grazie con qualcosa di suo.",
+   "sub": "Idee per la Festa del papà scelte una per una.",
+   "board": "Festa del papà",
+   "title": "Regali per la Festa del papà: idee pensate",
+   "description": "Idee regalo per la Festa del papà del 19 marzo: regali legati a quello che fa davvero nel tempo libero, o da vivere insieme. Alcuni link sono affiliati: in qualità di Affiliato Amazon, 3Gifts riceve un guadagno dagli acquisti idonei.",
+   "keywords": "festa del papà regali, regalo papà, idee festa del papà 2027, regalo per papà",
+   "publish": "2027-01-14T20:00:00",
+   "link": "https://3gifts.it/idee/regali-festa-del-papa"
+  }
+ ]
+}
