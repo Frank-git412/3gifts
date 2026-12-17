@@ -1,5 +1,391 @@
 [
  {
+  "slug": "regali-san-valentino-per-lei",
+  "title": "Regali di San Valentino per lei",
+  "description": "Idee regalo di San Valentino per lei: regali che parlano di lei o di voi due, scelti uno per uno, con il motivo per cui funzionano.",
+  "intro": "A San Valentino non conta quanto spendi, ma quanto il regalo parla di lei. Qui trovi idee scelte una per una per la tua compagna, con il motivo per cui funzionano e cosa controllare prima di comprare.",
+  "filter": {
+   "gender": "women",
+   "relations": [
+    "partner"
+   ],
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ],
+   "tones": [
+    "sentimental",
+    "elegant",
+    "surprising",
+    "funny"
+   ],
+   "excludeInterests": [
+    "animalsNature",
+    "diyTools",
+    "newsBusiness"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "sentimental",
+    "elegant",
+    "surprising"
+   ],
+   "interests": [
+    "artPhoto",
+    "travelOutdoor",
+    "culture"
+   ]
+  },
+  "section": "San Valentino 2027",
+  "occasions": [
+   "anniversary",
+   "birthday",
+   "christmas"
+  ]
+ },
+ {
+  "slug": "regali-san-valentino-per-lui",
+  "title": "Regali di San Valentino per lui",
+  "description": "Idee regalo di San Valentino per lui: regali utili, sorprendenti o da vivere insieme, scelti uno per uno per il tuo compagno.",
+  "intro": "Per lui funziona un regalo che riconosca le sue passioni, oppure un momento da passare insieme. Le idee qui sotto partono da questo, con il motivo per cui funzionano.",
+  "filter": {
+   "gender": "men",
+   "relations": [
+    "partner"
+   ],
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ],
+   "tones": [
+    "sentimental",
+    "elegant",
+    "surprising",
+    "funny"
+   ],
+   "excludeInterests": [
+    "animalsNature",
+    "diyTools",
+    "newsBusiness"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "surprising",
+    "sentimental",
+    "useful"
+   ],
+   "interests": [
+    "techGaming",
+    "sportFitness",
+    "foodDrink",
+    "travelOutdoor"
+   ]
+  },
+  "section": "San Valentino 2027",
+  "occasions": [
+   "anniversary",
+   "birthday",
+   "christmas"
+  ]
+ },
+ {
+  "slug": "regali-san-valentino-sotto-30-euro",
+  "title": "Regali di San Valentino sotto 30 euro",
+  "description": "Idee regalo di San Valentino sotto i 30 euro per lui o per lei: piccoli regali pensati, non presi al volo.",
+  "intro": "Trenta euro bastano per un San Valentino che sembri pensato. Queste idee costano poco ma dicono qualcosa di preciso sulla persona che le riceve.",
+  "filter": {
+   "relations": [
+    "partner"
+   ],
+   "maxPrice": 30,
+   "tones": [
+    "sentimental",
+    "elegant",
+    "surprising",
+    "funny"
+   ],
+   "excludeInterests": [
+    "animalsNature",
+    "diyTools",
+    "newsBusiness"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "sentimental",
+    "funny",
+    "surprising"
+   ]
+  },
+  "section": "San Valentino 2027",
+  "occasions": [
+   "anniversary",
+   "birthday",
+   "christmas"
+  ]
+ },
+ {
+  "slug": "regali-compleanno-per-lei",
+  "title": "Regali di compleanno per lei",
+  "description": "Idee regalo di compleanno per lei: per una compagna, un'amica, una sorella o una collega, scelte una per una con il motivo per cui funzionano.",
+  "intro": "Un buon regalo di compleanno parte da come lei passa il tempo, non da una categoria. Qui trovi idee scelte una per una, divise per gusti, con cosa controllare prima di comprare.",
+  "filter": {
+   "gender": "women",
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ]
+  },
+  "prefer": {
+   "interests": [
+    "styleBeauty",
+    "homeGarden",
+    "artPhoto",
+    "culture"
+   ],
+   "tones": [
+    "elegant",
+    "useful",
+    "surprising"
+   ]
+  },
+  "section": "Compleanni",
+  "occasions": [
+   "birthday"
+  ]
+ },
+ {
+  "slug": "regali-compleanno-per-lui",
+  "title": "Regali di compleanno per lui",
+  "description": "Idee regalo di compleanno per lui: per un compagno, un amico, un fratello o un collega, scelte una per una con il motivo per cui funzionano.",
+  "intro": "Per il compleanno di lui il regalo giusto parte da una passione precisa: cucina, sport, tecnologia, viaggi. Le idee qui sotto sono scelte una per una, con cosa controllare prima di comprare.",
+  "filter": {
+   "gender": "men",
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ]
+  },
+  "prefer": {
+   "interests": [
+    "techGaming",
+    "sportFitness",
+    "foodDrink",
+    "autoMoto"
+   ],
+   "tones": [
+    "useful",
+    "surprising",
+    "funny"
+   ]
+  },
+  "section": "Compleanni",
+  "occasions": [
+   "birthday"
+  ]
+ },
+ {
+  "slug": "regali-compleanno-amici-sotto-30-euro",
+  "title": "Regali di compleanno per amici sotto 30 euro",
+  "description": "Idee regalo di compleanno per un amico o un'amica sotto i 30 euro: regali divertenti, utili o curiosi, scelti uno per uno.",
+  "intro": "Per il compleanno di un amico non serve spendere tanto: serve un regalo che faccia ridere, che venga usato o che sorprenda. Ecco idee sotto i 30 euro scelte una per una.",
+  "filter": {
+   "relations": [
+    "friend"
+   ],
+   "maxPrice": 30
+  },
+  "prefer": {
+   "tones": [
+    "funny",
+    "surprising",
+    "useful"
+   ]
+  },
+  "section": "Compleanni",
+  "occasions": [
+   "birthday"
+  ]
+ },
+ {
+  "slug": "regali-compleanno-mamma",
+  "title": "Regali di compleanno per la mamma",
+  "description": "Idee regalo di compleanno per la mamma: regali curati, utili o da vivere, scelti uno per uno con il motivo per cui funzionano.",
+  "intro": "Alla mamma si regala attenzione: qualcosa che le semplifichi la giornata o che le dedichi un momento. Le idee qui sotto sono scelte una per una.",
+  "filter": {
+   "gender": "women",
+   "relations": [
+    "family"
+   ],
+   "ages": [
+    "adult",
+    "mature"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "elegant"
+   ],
+   "interests": [
+    "homeGarden",
+    "foodDrink",
+    "styleBeauty"
+   ]
+  },
+  "section": "Compleanni",
+  "occasions": [
+   "birthday"
+  ]
+ },
+ {
+  "slug": "regali-compleanno-papa",
+  "title": "Regali di compleanno per il papà",
+  "description": "Idee regalo di compleanno per il papà: regali utili, per le sue passioni o da vivere insieme, scelti uno per uno.",
+  "intro": "Per il papà funziona un regalo legato a quello che fa davvero nel tempo libero. Le idee qui sotto sono scelte una per una, con cosa controllare prima di comprare.",
+  "filter": {
+   "gender": "men",
+   "relations": [
+    "family"
+   ],
+   "ages": [
+    "adult",
+    "mature"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "surprising"
+   ],
+   "interests": [
+    "diyTools",
+    "autoMoto",
+    "foodDrink",
+    "sportFitness"
+   ]
+  },
+  "section": "Compleanni",
+  "occasions": [
+   "birthday"
+  ]
+ },
+ {
+  "slug": "regali-compleanno-colleghi",
+  "title": "Regali di compleanno per colleghi",
+  "description": "Idee regalo di compleanno per un collega o una collega, anche di gruppo, sotto i 30 euro: regali adatti all'ufficio, scelti uno per uno.",
+  "intro": "Il regalo per un collega deve essere gradito senza essere troppo personale. Queste idee sotto i 30 euro funzionano anche come regalo di gruppo.",
+  "filter": {
+   "relations": [
+    "colleague"
+   ],
+   "maxPrice": 30,
+   "excludeInterests": [
+    "animalsNature",
+    "styleBeauty"
+   ],
+   "avoidFlags": [
+    "alcohol"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "funny"
+   ]
+  },
+  "section": "Compleanni",
+  "occasions": [
+   "birthday"
+  ]
+ },
+ {
+  "slug": "regali-festa-del-papa",
+  "title": "Regali per la Festa del papà",
+  "description": "Idee regalo per la Festa del papà del 19 marzo: regali pensati, utili o da vivere insieme, scelti uno per uno.",
+  "intro": "Il 19 marzo è l'occasione per dire grazie al papà con qualcosa che parli di lui. Le idee qui sotto sono scelte una per una, con il motivo per cui funzionano.",
+  "filter": {
+   "gender": "men",
+   "relations": [
+    "family"
+   ],
+   "ages": [
+    "adult",
+    "mature"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "sentimental",
+    "surprising",
+    "useful"
+   ],
+   "interests": [
+    "foodDrink",
+    "travelOutdoor",
+    "culture"
+   ]
+  },
+  "section": "Festa del papà e della mamma",
+  "occasions": [
+   "birthday",
+   "christmas",
+   "thanks"
+  ]
+ },
+ {
+  "slug": "regali-festa-della-mamma",
+  "title": "Regali per la Festa della mamma",
+  "description": "Idee regalo per la Festa della mamma: regali che emozionano, momenti da vivere e oggetti curati, scelti uno per uno.",
+  "intro": "Per la Festa della mamma funziona un regalo che dica grazie in modo preciso: un ricordo, un momento per sé, qualcosa di curato. Le idee qui sotto partono da questo.",
+  "filter": {
+   "gender": "women",
+   "relations": [
+    "family"
+   ],
+   "ages": [
+    "adult",
+    "mature"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "sentimental",
+    "elegant"
+   ],
+   "interests": [
+    "artPhoto",
+    "styleBeauty",
+    "culture",
+    "homeGarden"
+   ]
+  },
+  "section": "Festa del papà e della mamma",
+  "occasions": [
+   "birthday",
+   "christmas",
+   "thanks"
+  ]
+ },
+ {
   "slug": "regali-natale-per-lei-sotto-30-euro",
   "title": "Regali di Natale per lei sotto 30 euro",
   "description": "Idee regalo di Natale per lei sotto i 30 euro, scelte una per una: per una compagna, un'amica, una sorella o una collega.",
@@ -24,7 +410,8 @@
     "sentimental",
     "elegant"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-lui-sotto-30-euro",
@@ -52,7 +439,8 @@
     "useful",
     "funny"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-la-mamma",
@@ -81,7 +469,8 @@
     "sentimental",
     "elegant"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-il-papa",
@@ -110,7 +499,8 @@
     "useful",
     "surprising"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-i-nonni",
@@ -136,7 +526,8 @@
     "sentimental",
     "useful"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-colleghi-secret-santa",
@@ -156,7 +547,8 @@
     "elegant",
     "funny"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-amici-sotto-30-euro",
@@ -180,7 +572,8 @@
     "funny",
     "surprising"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-il-partner",
@@ -198,7 +591,8 @@
     "elegant",
     "surprising"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-chi-ama-cucinare",
@@ -215,7 +609,8 @@
     "useful",
     "surprising"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-chi-ha-gia-tutto",
@@ -238,7 +633,8 @@
     "surprising",
     "funny"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-per-ragazzi",
@@ -262,7 +658,8 @@
     "funny",
     "surprising"
    ]
-  }
+  },
+  "section": "Natale 2026"
  },
  {
   "slug": "regali-natale-black-friday",
@@ -290,6 +687,7 @@
     "useful",
     "elegant"
    ]
-  }
+  },
+  "section": "Natale 2026"
  }
 ]
