@@ -1,7 +1,7 @@
 # Costi di 3Gifts
 
 Registro dei costi del sito, aggiornato a ogni cambiamento. Importi in dollari dove il fornitore fattura in dollari.
-Ultimo aggiornamento: 29 ottobre 2026.
+Ultimo aggiornamento: 18 dicembre 2026.
 
 ## Riepilogo mensile
 
@@ -15,6 +15,16 @@ Ultimo aggiornamento: 29 ottobre 2026.
 | Domini Aruba (3gifts.it, 3regali.it) | annuale | 19 € all'anno (circa 1,60 € al mese) | Importo indicato da Francesco; data di rinnovo da annotare. |
 
 **Totale fisso: circa 5 $ + 1,60 € al mese** (Cloudflare e domini), più il consumo di Claude.
+
+## Budget operativo da 100 €
+
+Francesco ha messo a disposizione 100 € per far ripartire il sito. Ogni spesa fatta su questo budget va registrata qui.
+
+| Data | Voce | Importo | Note |
+|---|---|---|---|
+| 18/12/2026 | Anthropic, ricarica crediti Claude | 24,40 $ | Pagata da Francesco. I crediti di ottobre erano finiti: da inizio dicembre le chiamate del sito fallivano. L'importo in euro va letto sull'estratto conto. |
+
+**Residuo:** 100 € meno l'equivalente in euro di 24,40 $ (da confermare con l'estratto conto).
 
 ## Costi già sostenuti (sviluppo)
 
@@ -61,3 +71,4 @@ Ultimo aggiornamento: 29 ottobre 2026.
 | 29/10/2026 | Claude, miglioramenti v4 e nuova prova sui 40 profili | 1,97 $ | Misurato dal sito. Totale Claude del mese: 7,96 $ su 20 $ di crediti. |
 | 29/10/2026 | Claude, prova della pianificazione v4 con Haiku e Sonnet sui 40 profili | circa 2,60 $ | Misurato dal sito (80 questionari: la scelta resta su Opus, ed è la parte che costa). Totale Claude del mese: 10,67 $ su 20 $ di crediti. |
 | 02/11/2026 | Claude, diagnosi del blocco Amazon e prova della modalità senza API | circa 0,20 $ | Misurato dal sito (17 chiamate, una parte per un controllo ripetuto per errore mentre il deploy era fallito). Totale Claude di novembre: circa 0,20 $. |
+| 18/12/2026 | Anthropic, ricarica crediti prepagati | 24,40 $ | Dal budget operativo da 100 €. Da inizio dicembre il sito registrava chiamate a costo 0 $: le richieste a Claude fallivano. |
