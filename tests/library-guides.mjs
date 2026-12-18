@@ -53,3 +53,35 @@ test('the method page explains how ideas, products and prices are chosen; Black 
   const bf=guides.find(g=>g.slug==='regali-natale-black-friday');
   assert.ok(guideConcepts(bf,concepts,new Map()).every(x=>x.concept.kind==='object'));
 });
+
+test('every editorial guide with picks gets three ideas inserted before its first section', async () => {
+  const {decorateStaticGuide,staticGuideBox}=await import('../server/library-guides.mjs');
+  const picks=JSON.parse(fs.readFileSync('library/guide-picks.json','utf8'));
+  for(const slug of Object.keys(picks)){
+    assert.ok(fs.existsSync('guide/'+slug+'.html'),slug+' is an existing guide');
+    const box=staticGuideBox(slug,concepts,picks);
+    assert.equal((box.match(/<li class="idea">/g)||[]).length,3,slug+' has three ideas');
+    assert.match(box,/tag=3gifts-21/);assert.match(box,/rel="sponsored nofollow noopener"/);
+  }
+  const html=fs.readFileSync('guide/regali-per-lei.html','utf8');
+  const out=await decorateStaticGuide(html,'regali-per-lei',{},concepts,picks);
+  const box=out.indexOf('class="three-picks"'),firstSection=out.indexOf('<h2>Scegliere in base alla personalità');
+  assert.ok(box>0&&box<firstSection,'box sits before the first section');
+  assert.match(out,/<link rel="stylesheet" href="\/idee.css"><\/head>/);
+  assert.equal(await decorateStaticGuide(html,'non-esiste',{},concepts,picks),html);
+});
+
+test('guides for colleagues and teachers never propose alcohol', () => {
+  const picks=JSON.parse(fs.readFileSync('library/guide-picks.json','utf8'));
+  const banned=c=>(c.avoidFlags||[]).includes('alcohol');
+  for(const slug of ['regali-colleghi','regali-maestre-insegnanti'])assert.ok(guideConcepts({...picks[slug],limit:3},concepts,new Map()).every(x=>!banned(x.concept)),slug);
+  const g=guides.find(x=>x.slug==='regali-compleanno-colleghi');
+  assert.ok(guideConcepts(g,concepts,new Map()).every(x=>!banned(x.concept)));
+});
+
+test('the ideas index groups guides by occasion and seasonal pages carry their own label', async () => {
+  const index=await (await libraryGuidePage('/idee',{},concepts,guides)).text();
+  assert.match(index,/<h2>San Valentino 2027<\/h2>/);assert.match(index,/<h2>Compleanni<\/h2>/);assert.match(index,/<h2>Natale 2026<\/h2>/);
+  const page=await (await libraryGuidePage('/idee/regali-san-valentino-per-lei',{},concepts,guides)).text();
+  assert.match(page,/San Valentino 2027 · 8 idee/);assert.doesNotMatch(page,/Natale 2026/);
+});

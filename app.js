@@ -628,7 +628,7 @@ $("#restartBtn").addEventListener("click",()=>{
   step=1;renderStep();$(".hero-concept").hidden=false;$("#giftUniverse").hidden=false;focusHeading($("#main-title"));scrollTo({top:0,behavior:motionBehavior()});
 });
 // Which of the three proposals is opened, its area and the engine: aggregate counts, never the product.
-document.addEventListener("click",e=>{const a=e.target.closest("a[data-product]");if(a)track("external_link_click",{position:Number(a.dataset.position)||0,area:a.dataset.area||"",engine:String(CONFIG.amazonProductsEndpoint||"").includes("/v2/")?"v2":"v1"})});
+window.giftsAppTracksClicks=true;document.addEventListener("click",e=>{const a=e.target.closest("a[data-product]");if(a)track("external_link_click",{position:Number(a.dataset.position)||0,area:a.dataset.area||"",engine:String(CONFIG.amazonProductsEndpoint||"").includes("/v2/")?"v2":"v1"})});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")pauseStepTiming();else resumeStepTiming()});
 window.addEventListener("pagehide",()=>{if(!$(".finder").hidden)trackStepTiming("exit")});
 window.addEventListener("pageshow",event=>{if(event.persisted&&!$(".finder").hidden){stepEnteredAt=null;stepActiveMs=0;stepTimerOpen=true;resumeStepTiming()}});
