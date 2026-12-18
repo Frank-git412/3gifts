@@ -26,6 +26,13 @@ Francesco ha messo a disposizione 100 € per far ripartire il sito. Ogni spesa 
 
 **Residuo:** 100 € meno l'equivalente in euro di 24,40 $ (da confermare con l'estratto conto).
 
+## Chiave API di Claude
+
+- Chiave attuale: `3gifts-cloudflare-2`, creata il 18/12/2026, **scade il 18/12/2027**. Va sostituita entro l'11/12/2027.
+- La precedente (`3gifts-cloudflare`) è scaduta il 26/11/2026 dopo un mese: da quel giorno al 18/12 il sito non ha usato Claude.
+- Dove si cambia: Console Anthropic → Settings → API keys (tipo "Altrove"), poi Cloudflare → Workers & Pages → 3gifts → Settings → Variables and Secrets → `ANTHROPIC_API_KEY`, tipo Secret, e Deploy.
+- Come accorgersene: su https://3gifts.it/api/claude/costs le chiamate risultano a 0 $.
+
 ## Costi già sostenuti (sviluppo)
 
 | Voce | Importo | Note |
