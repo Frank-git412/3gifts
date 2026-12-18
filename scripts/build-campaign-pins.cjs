@@ -9,7 +9,9 @@ const os = require("os");
 const { chromium } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
-const dir = path.join(root, "pin/v5");
+// Campaign folder: node scripts/build-campaign-pins.cjs pin/v6 (default pin/v5).
+const dir = path.join(root, process.argv[2] || "pin/v5");
+const ver = path.basename(dir);
 const data = JSON.parse(fs.readFileSync(path.join(dir, "campaign.json"), "utf8"));
 const font = name => "file://" + path.join(root, "fonts", name);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -58,7 +60,7 @@ ${f === FORMATS.stories ? ".bar{padding-bottom:" + Math.round(f.sub * 3.4) + "px
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const tmp = path.join(os.tmpdir(), "3gifts-campaign.html");
   for (const [name, f] of Object.entries(FORMATS)) {
     fs.mkdirSync(path.join(dir, name), { recursive: true });
@@ -77,15 +79,15 @@ ${f === FORMATS.stories ? ".bar{padding-bottom:" + Math.round(f.sub * 3.4) + "px
   const csv = [["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"]];
   for (const p of data.pins) csv.push([
     p.title.slice(0, 100),
-    `https://3gifts.it/pin/v5/pinterest/${p.id}.png`,
+    `https://3gifts.it/pin/${ver}/pinterest/${p.id}.png`,
     p.board,
     "",
     p.description.slice(0, 500),
-    `${data.link}?utm_source=pinterest&utm_medium=pin&utm_campaign=${data.campaign}&utm_content=${p.id}`,
+    `${p.link || data.link}?utm_source=pinterest&utm_medium=pin&utm_campaign=${data.campaign}&utm_content=${p.id}`,
     p.publish,
     p.keywords
   ]);
   const cell = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
-  fs.writeFileSync(path.join(dir, "pinterest-v5.csv"), csv.map(r => r.map(cell).join(",")).join("\n") + "\n");
-  console.log(`${data.pins.length} soggetti x ${Object.keys(FORMATS).length} formati e pinterest-v5.csv scritti in pin/v5`);
+  fs.writeFileSync(path.join(dir, `pinterest-${ver}.csv`), csv.map(r => r.map(cell).join(",")).join("\n") + "\n");
+  console.log(`${data.pins.length} soggetti x ${Object.keys(FORMATS).length} formati e pinterest-${ver}.csv scritti in pin/${ver}`);
 })();

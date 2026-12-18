@@ -17,8 +17,27 @@
   function allowed() {
     const age = Date.now() - savedAt;
     const nav = window.navigator || {};
-    return choice === "accepted" && age >= 0 && age < MAX_AGE && !["1", "yes"].includes(nav.doNotTrack || window.doNotTrack) && nav.globalPrivacyControl !== true;
+    return choice === "accepted" && age >= 0 && age < MAX_AGE && !["1", "yes"].includes(nav.doNotTrack || window.doNotTrack) && nav.globalPrivacyControl !== true && !excluded();
   }
+  // The owner's own devices: open any page with ?escludimi to stop counting this browser, ?includimi to undo.
+  function excluded() { try { return localStorage.getItem("umami.disabled") === "1"; } catch { return false; } }
+  try {
+    const query = new URLSearchParams(window.location?.search || "");
+    if (query.has("escludimi")) localStorage.setItem("umami.disabled", "1");
+    if (query.has("includimi")) localStorage.removeItem("umami.disabled");
+  } catch {}
+  // Clicks to shops from pages without the questionnaire (guides, idea pages): app.js counts its own.
+  document.addEventListener("click", e => {
+    if (window.giftsAppTracksClicks) return;
+    const link = e.target?.closest?.("a[href]");
+    if (!link) return;
+    let host = "";
+    try { host = new URL(link.href).hostname; } catch { return; }
+    const store = /(^|\.)amazon\./.test(host) ? "amazon" : /(^|\.)etsy\./.test(host) ? "etsy" : /(^|\.)audible\./.test(host) ? "audible" : "";
+    if (!store || !allowed() || !window.umami?.track) return;
+    const page = String(window.location?.pathname || "").slice(0, 80);
+    try { window.umami.track("external_link_click", { position: Number(link.dataset.position) || 0, area: link.dataset.area || "", page, store })?.catch?.(() => {}); } catch {}
+  }, true);
   // Final gate covers revocation while the script is loading. Autotracking is off.
   window.giftsBeforeSend = (type, payload) => {
     if (!allowed() || type !== "event") return false;

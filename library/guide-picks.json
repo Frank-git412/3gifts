@@ -1,0 +1,449 @@
+{
+ "regali-per-lei": {
+  "filter": {
+   "gender": "women",
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "elegant",
+    "sentimental"
+   ],
+   "interests": [
+    "artPhoto",
+    "styleBeauty",
+    "culture"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-per-lui": {
+  "filter": {
+   "gender": "men",
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "surprising"
+   ],
+   "interests": [
+    "techGaming",
+    "foodDrink",
+    "sportFitness"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "idee-regalo-mamma": {
+  "filter": {
+   "gender": "women",
+   "relations": [
+    "family"
+   ],
+   "ages": [
+    "adult",
+    "mature"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "sentimental",
+    "elegant"
+   ],
+   "interests": [
+    "homeGarden",
+    "artPhoto"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-per-la-suocera": {
+  "filter": {
+   "gender": "women",
+   "relations": [
+    "family"
+   ],
+   "ages": [
+    "mature"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "elegant",
+    "useful"
+   ],
+   "interests": [
+    "homeGarden",
+    "foodDrink"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-anniversario": {
+  "filter": {
+   "relations": [
+    "partner",
+    "couple"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "sentimental",
+    "surprising"
+   ]
+  },
+  "occasions": [
+   "anniversary"
+  ]
+ },
+ "regali-casa-nuova": {
+  "filter": {},
+  "prefer": {
+   "tones": [
+    "useful",
+    "elegant"
+   ],
+   "interests": [
+    "homeGarden"
+   ]
+  },
+  "occasions": [
+   "newhome"
+  ]
+ },
+ "regali-colleghi": {
+  "filter": {
+   "relations": [
+    "colleague"
+   ],
+   "maxPrice": 30,
+   "excludeInterests": [
+    "animalsNature",
+    "styleBeauty"
+   ],
+   "avoidFlags": [
+    "alcohol"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "funny"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-gamer-tech-sotto-50": {
+  "filter": {
+   "interests": [
+    "techGaming"
+   ],
+   "maxPrice": 50
+  },
+  "prefer": {
+   "tones": [
+    "surprising",
+    "useful"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-last-minute": {
+  "filter": {
+   "lastMinute": true
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "surprising"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-maestre-insegnanti": {
+  "filter": {
+   "maxPrice": 30,
+   "excludeInterests": [
+    "animalsNature"
+   ],
+   "avoidFlags": [
+    "alcohol"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "elegant"
+   ]
+  },
+  "occasions": [
+   "thanks"
+  ]
+ },
+ "regali-natale-2026": {
+  "filter": {
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "surprising",
+    "sentimental"
+   ]
+  },
+  "occasions": [
+   "christmas"
+  ]
+ },
+ "regali-neonati-bambini": {
+  "filter": {
+   "ages": [
+    "earlyChild",
+    "child"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "funny"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-per-budget": {
+  "filter": {
+   "maxPrice": 30,
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "surprising"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-per-chi-ama-cani-gatti": {
+  "filter": {
+   "interests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "funny"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-per-chi-ama-leggere": {
+  "filter": {
+   "interests": [
+    "culture"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "useful",
+    "sentimental"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regali-personalizzati": {
+  "filter": {
+   "tones": [
+    "sentimental"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "interests": [
+    "artPhoto"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ },
+ "regalo-compleanno-amico": {
+  "filter": {
+   "relations": [
+    "friend"
+   ],
+   "maxPrice": 50
+  },
+  "prefer": {
+   "tones": [
+    "funny",
+    "surprising"
+   ]
+  },
+  "occasions": [
+   "birthday"
+  ]
+ },
+ "come-scegliere-regalo-giusto": {
+  "filter": {
+   "ages": [
+    "youngAdult",
+    "adult",
+    "mature"
+   ],
+   "excludeInterests": [
+    "animalsNature"
+   ]
+  },
+  "prefer": {
+   "tones": [
+    "surprising",
+    "useful",
+    "sentimental"
+   ]
+  },
+  "occasions": [
+   "birthday",
+   "christmas",
+   "anniversary",
+   "thanks",
+   "newhome",
+   "graduation",
+   "wedding",
+   "newbaby"
+  ]
+ }
+}

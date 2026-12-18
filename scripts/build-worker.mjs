@@ -40,6 +40,7 @@ const curated = JSON.parse(fs.readFileSync(path.join(root,"catalog-products.json
 const libraryCode=fs.readFileSync(path.join(root,'server/library-products.mjs'),'utf8').replace(/^import .*?;\n/gm,'').replace(/\bexport (?=(?:const|function|async function))/g,'');
 const guidesCode=fs.readFileSync(path.join(root,'server/library-guides.mjs'),'utf8').replace(/^import .*?;\n/gm,'').replace(/\bexport (?=(?:const|function|async function))/g,'');
 const libraryGuides=JSON.parse(fs.readFileSync(path.join(root,'library/guides.json'),'utf8'));
+const guidePicks=JSON.parse(fs.readFileSync(path.join(root,'library/guide-picks.json'),'utf8'));
 const claudeCode=fs.readFileSync(path.join(root,'server/claude.mjs'),'utf8').replace(/^import .*?;\n/gm,'').replace(/\bexport (?=(?:const|function|async function))/g,'');
 const evalCode=fs.readFileSync(path.join(root,'server/eval.mjs'),'utf8').replace(/^import .*?;\n/gm,'').replace(/\bexport (?=(?:const|function|async function))/g,'');
 const engineV4Code=fs.readFileSync(path.join(root,'server/engine-v4.mjs'),'utf8').replace(/^import .*?;\n/gm,'').replace(/\bexport (?=(?:const|function|async function))/g,'');
@@ -67,7 +68,7 @@ for(const group of fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll
 fs.appendFileSync(path.join(root,'server/research/public-rules.mjs'),'\nexport const CHILD_STAGE_RULES='+JSON.stringify(childStages)+';\n');
 const researchFiles=['reviews','weighted-ranking','technology-keywords','engine','age-policy','catalog-data','product-identity','product-requirements','research-engine','public-rules','pilot-context','pilot-expansion','pilot-closure-rules','pilot-lexicon-data','pilot-family-reviews','pilot-dictionary','expanded-data','expanded-context','relax-use-context','occasion-use-context','gift-context','intent-search','public-adapter'];
 const researchCode='const researchRuntime=(()=>{\n'+researchFiles.map(f=>fs.readFileSync(path.join(root,'server/research/'+f+'.mjs'),'utf8').replace(/^import .*?;\n/gm,'').replace(/\bexport (?=(?:const|function|async function))/g,'')).join('\n')+'\nreturn {publicRecommendation};})();\n';
-const worker = `import Anthropic from "@anthropic-ai/sdk";\n${transportCode}\n${catalogueCode}\n${claudeCode}\n${libraryCode}\n${engineV2Code}\n${engineV3Code}\n${engineV4Code}\n${evalCode}\n${guidesCode}\nconst QUESTIONNAIRE_LABELS=${JSON.stringify(questionnaireLabels)};\nconst LIBRARY_GUIDES=${JSON.stringify(libraryGuides)};\nconst LIBRARY_CONCEPTS=${JSON.stringify(libraryConcepts)};\nconst CURATED=${JSON.stringify(curated)};\n${amazonCode}\n${researchCode}\n// Static files are served by Cloudflare's asset storage; the Worker only keeps their paths for routing.
+const worker = `import Anthropic from "@anthropic-ai/sdk";\n${transportCode}\n${catalogueCode}\n${claudeCode}\n${libraryCode}\n${engineV2Code}\n${engineV3Code}\n${engineV4Code}\n${evalCode}\n${guidesCode}\nconst QUESTIONNAIRE_LABELS=${JSON.stringify(questionnaireLabels)};\nconst LIBRARY_GUIDES=${JSON.stringify(libraryGuides)};\nconst GUIDE_PICKS=${JSON.stringify(guidePicks)};\nconst LIBRARY_CONCEPTS=${JSON.stringify(libraryConcepts)};\nconst CURATED=${JSON.stringify(curated)};\n${amazonCode}\n${researchCode}\n// Static files are served by Cloudflare's asset storage; the Worker only keeps their paths for routing.
 const ASSET_PATHS=new Set(${JSON.stringify(Object.keys(assets))});
 const CONTENT_TYPES={
   ".html":"text/html; charset=utf-8",
@@ -147,6 +148,12 @@ export default {
     if(!ASSET_PATHS.has(assetPath))return new Response("Not Found",{status:404});
     const stored=await env.STATIC.fetch(new Request(new URL(assetPath,url.origin)));
     if(!stored.ok)return new Response("Not Found",{status:404});
+    // Editorial guides get the three best library ideas for that guide (library/guide-picks.json).
+    const guideSlug=status===200&&request.method==="GET"&&assetPath.startsWith("/guide/")&&assetPath.endsWith(".html")?assetPath.slice(7,-5):null;
+    if(guideSlug&&GUIDE_PICKS[guideSlug]){
+      const html=await decorateStaticGuide(await stored.text(),guideSlug,env,LIBRARY_CONCEPTS,GUIDE_PICKS);
+      return new Response(html,{status,headers:headersFor(assetPath,status)});
+    }
     return new Response(request.method==="HEAD"?null:stored.body,{status,headers:headersFor(assetPath,status)});
   },
   async scheduled(event,env,ctx){
